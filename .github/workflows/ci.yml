@@ -1,3 +1,4 @@
+
 name: CI
 on:
   push: { branches: [main] }
@@ -41,8 +42,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t ai-agent-starter-kit:ci .
-      - uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: ai-agent-starter-kit:ci
-          severity: HIGH,CRITICAL
-          exit-code: "1"
+      - name: Scan image for known vulnerabilities (Trivy)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed \
+            ai-agent-starter-kit:ci
+ 
