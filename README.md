@@ -1,6 +1,6 @@
 # MoonshotITsolutions-AI-agent-starter-kit
 
-[![CI](https://github.com/OWNER/ai-agent-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/ai-agent-starter-kit/actions/workflows/ci.yml)
+[![CI](https://github.com/moonshotITSolutions/ai-agent-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/moonshotITSolutions/ai-agent-starter-kit/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 
