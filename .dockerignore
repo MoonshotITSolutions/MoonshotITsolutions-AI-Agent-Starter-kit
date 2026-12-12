@@ -1,0 +1,11 @@
+node_modules
+.git
+.github
+data
+.agent-memory*
+.env
+test
+eval
+docs
+k8s
+*.md

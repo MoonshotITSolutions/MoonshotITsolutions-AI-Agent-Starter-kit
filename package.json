@@ -1,0 +1,27 @@
+{
+  "name": "ai-agent-starter-kit",
+  "version": "0.2.0",
+  "description": "Enterprise-ready tool-calling AI agent with MCP, memory, guardrails, audit and observability. TypeScript, zero runtime dependencies.",
+  "type": "module",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "demo": "node --experimental-strip-types src/cli.ts --mock --fresh --prompt \"What is (12 + 8) * 3 ^ 2?\"",
+    "serve": "node --experimental-strip-types src/server.ts",
+    "mcp-server": "node --experimental-strip-types src/mcp/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test \"test/**/*.test.ts\"",
+    "coverage": "node --experimental-strip-types --experimental-test-coverage --test-coverage-lines=85 --test-coverage-exclude=\"test/**\" --test \"test/**/*.test.ts\"",
+    "eval": "node --experimental-strip-types eval/run.ts",
+    "scan-secrets": "node --experimental-strip-types scripts/scan-secrets.ts",
+    "hash-token": "node --experimental-strip-types scripts/hash-token.ts",
+    "verify-audit": "node --experimental-strip-types scripts/verify-audit.ts",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

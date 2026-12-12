@@ -1,0 +1,48 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { node: [22, 24] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}" }
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run eval
+      - run: npm run scan-secrets
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: FUZZ_ITERATIONS=20000 npm run coverage
+  commit-messages:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: |
+          for sha in $(git rev-list origin/${{ github.base_ref }}..HEAD --no-merges); do
+            git log -1 --format=%B "$sha" | node scripts/check-commit-msg.mjs
+          done
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ai-agent-starter-kit:ci .
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ai-agent-starter-kit:ci
+          severity: HIGH,CRITICAL
+          exit-code: "1"

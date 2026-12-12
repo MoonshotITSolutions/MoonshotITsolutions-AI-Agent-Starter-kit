@@ -1,0 +1,10 @@
+{
+  "roles": {
+    "viewer": { "allow": ["current_time"] },
+    "user": {
+      "allow": ["calculator", "current_time", "save_note", "list_notes", "word_count"],
+      "maxStringArgLength": 2000
+    },
+    "admin": { "allow": "*" }
+  }
+}

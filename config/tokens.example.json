@@ -1,0 +1,9 @@
+[
+  {
+    "tokenSha256": "REPLACE_WITH_OUTPUT_OF_scripts/hash-token.ts",
+    "tenantId": "acme",
+    "userId": "alice",
+    "role": "user",
+    "scopes": ["chat", "mcp"]
+  }
+]

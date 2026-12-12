@@ -1,0 +1,20 @@
+# The tool sandbox restricts files and processes but NOT network access.
+# This policy is what stops a compromised tool from phoning home.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: agent }
+spec:
+  podSelector: { matchLabels: { app: agent } }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector: { matchLabels: { name: ingress } }
+      ports: [{ port: 8080 }]
+  egress:
+    - to:   # DNS
+        - namespaceSelector: {}
+          podSelector: { matchLabels: { k8s-app: kube-dns } }
+      ports: [{ port: 53, protocol: UDP }, { port: 53, protocol: TCP }]
+    - to:   # Model provider and telemetry. Tighten to your egress proxy's address.
+        - ipBlock: { cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.169.254/32] }
+      ports: [{ port: 443 }]
