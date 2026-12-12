@@ -21,7 +21,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: agent
-          image: ghcr.io/moonshotITSolutions/ai-agent-starter-kit:0.2.0   # replace moonshotITSolutions, pin by digest in production
+          image: ghcr.io/moonshotITSolutions/MoonshotITsolutions-AI-Agent-Starter-kit:0.2.0   # replace moonshotITSolutions, pin by digest in production
           ports: [{ containerPort: 8080 }]
           env:
             - { name: AGENT_PROVIDER, value: anthropic }
