@@ -11,7 +11,7 @@ jobs:
       matrix: { node: [22, 24] }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: "${{ matrix.node }}" }
       - run: npm install --no-audit --no-fund
       - run: npm run typecheck
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: FUZZ_ITERATIONS=20000 npm run coverage
